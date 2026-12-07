@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Redes | Del Modelo OSI hasta TCP/IP y Transporte</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        clinical: {
+                            50: '#f0f7f7',
+                            100: '#d9ecec',
+                            200: '#b6dada',
+                            300: '#85c0c0',
+                            400: '#4ea0a2',
+                            500: '#338487',
+                            600: '#2b6b70',
+                            700: '#27575c',
+                            800: '#25484c',
+                            900: '#223d41',
+                        },
+                        navy: {
+                            800: '#162a45',
+                            900: '#0f1d30',
+                            950: '#09121e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-clinical-200 selection:text-navy-900 flex flex-col min-h-screen">
+
+    <!-- Barra de Navegación Superior -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Identidad del Blog -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 to-clinical-600 flex items-center justify-center text-white shadow-sm">
+                    <i data-lucide="network" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg sm:text-xl text-navy-900 tracking-tight block leading-none">NetArchitecture</span>
+                    <span class="text-[11px] sm:text-xs font-medium text-slate-500 tracking-wide">Blog Técnico de Redes · Samuel Aquino</span>
+                </div>
+            </div>
+
+            <!-- Navegación Interna y Enlaces -->
+            <div class="flex items-center gap-4 sm:gap-6">
+                <nav class="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-600">
+                    <a href="#modelo-osi" class="hover:text-clinical-600 transition-colors">Modelo OSI</a>
+                    <a href="#encapsulamiento" class="hover:text-clinical-600 transition-colors">Encapsulamiento</a>
+                    <a href="#osi-vs-tcpip" class="hover:text-clinical-600 transition-colors">OSI vs TCP/IP</a>
+                    <a href="#protocolo-tcp" class="hover:text-clinical-600 transition-colors">TCP a Fondo</a>
+                    <a href="#laboratorio" class="hover:text-clinical-600 transition-colors">Diagnóstico</a>
+                </nav>
+                <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-navy-900 bg-slate-100 hover:bg-slate-200 transition-all">
+                    <i data-lucide="arrow-left" class="w-4 h-4 text-clinical-600"></i>
+                    <span>Portafolio</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-grow">
+
+        <!-- HERO DEL ARTÍCULO -->
+        <section class="relative overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24 bg-gradient-to-b from-white via-clinical-50/40 to-slate-50 border-b border-slate-200/60">
+            <div class="absolute inset-0 pointer-events-none overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-clinical-100/50 blur-3xl"></div>
+                <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-blue-100/40 blur-3xl"></div>
+            </div>
+
+            <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-clinical-100/80 border border-clinical-200 text-clinical-800 text-xs sm:text-sm font-semibold mb-6 shadow-xs">
+                    <i data-lucide="layers" class="w-4 h-4 text-clinical-600"></i>
+                    <span>Guía Técnica Completa · Fundamentos de Telecomunicaciones</span>
+                </div>
+
+                <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-navy-900 tracking-tight leading-[1.15] mb-6">
+                    Del Modelo de Referencia <span class="text-transparent bg-clip-text bg-gradient-to-r from-clinical-600 to-navy-800">OSI hasta el Protocolo TCP</span>
+                </h1>
+
+                <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed mb-8">
+                    Un recorrido exhaustivo por la arquitectura de redes modernas: cómo viajan los bits por el medio físico, el proceso de encapsulamiento por capas, la convergencia hacia la pila <strong>TCP/IP</strong> y la ingeniería detrás de las conexiones confiables mediante <strong>TCP</strong>.
+                </p>
+
+                <!-- Metadatos del Artículo -->
+                <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-slate-500">
+                    <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-2xs">
+                        <i data-lucide="user" class="w-4 h-4 text-clinical-600"></i>
+                        <span>Joaquín Samuel Aquino Domínguez</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-2xs">
+                        <i data-lucide="book-open" class="w-4 h-4 text-clinical-600"></i>
+                        <span>Lectura técnica · 12 min</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-slate-200 shadow-2xs">
+                        <i data-lucide="cpu" class="w-4 h-4 text-clinical-600"></i>
+                        <span>ISO/IEC 7498-1 & RFC 9293</span>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 1: EL MODELO OSI (7 CAPAS) -->
+        <section id="modelo-osi" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-200/70">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-clinical-600 block mb-2">01. Estándar ISO/IEC 7498-1</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy-900 mb-4">El Modelo de Referencia OSI (7 Capas)</h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Creado por la Organización Internacional de Normalización (ISO) en 1984, el modelo <strong>Open Systems Interconnection (OSI)</strong> divide la comunicación de red en siete niveles abstractos y modulares. Cada capa presta servicios a la capa inmediatamente superior y consume servicios de la inferior, garantizando interoperabilidad entre fabricantes.
+                </p>
+            </div>
+
+            <!-- Pila Visual Interactiva de las 7 Capas -->
+            <div class="space-y-4">
+
+                <!-- CAPA 7 -->
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-clinical-400 shadow-xs transition-all">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-navy-900 text-white font-display font-bold flex items-center justify-center shrink-0">7</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-navy-900">Capa de Aplicación (Application Layer)</h3>
+                                <span class="text-xs text-clinical-600 font-semibold">Interfaz directa con el software del usuario</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-navy-900/5 text-navy-900 font-mono text-xs font-semibold">PDU: Datos</span>
+                            <span class="px-3 py-1 rounded-lg bg-clinical-50 text-clinical-700 text-xs font-medium">HTTP/3, DNS, SMTP, SSH, FTP, SNMP</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        No se refiere a las aplicaciones finales en sí (como un navegador), sino a los <strong>protocolos de red que permiten a los procesos de software comunicarse</strong>. Gestiona el descubrimiento de recursos, sincronización de aplicaciones, autenticación a nivel de servicio y transferencia de archivos o hipertexto.
+                    </p>
+                </article>
+
+                <!-- CAPA 6 -->
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-clinical-400 shadow-xs transition-all">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-navy-800 text-white font-display font-bold flex items-center justify-center shrink-0">6</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-navy-900">Capa de Presentación (Presentation Layer)</h3>
+                                <span class="text-xs text-clinical-600 font-semibold">Traducción, cifrado y compresión de sintaxis</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-navy-900/5 text-navy-900 font-mono text-xs font-semibold">PDU: Datos</span>
+                            <span class="px-3 py-1 rounded-lg bg-clinical-50 text-clinical-700 text-xs font-medium">TLS/SSL, UTF-8, ASCII, JSON, JPEG, MPEG</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Actúa como el traductor de la red. Asegura que los datos enviados por el sistema origen puedan ser interpretados por el sistema destino independientemente de su arquitectura interna (Endianness). Aquí operan la <strong>codificación de caracteres</strong>, la <strong>compresión sin/con pérdida</strong> y el <strong>cifrado criptográfico (TLS)</strong>.
+                    </p>
+                </article>
+
+                <!-- CAPA 5 -->
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-clinical-400 shadow-xs transition-all">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-clinical-700 text-white font-display font-bold flex items-center justify-center shrink-0">5</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-navy-900">Capa de Sesión (Session Layer)</h3>
+                                <span class="text-xs text-clinical-600 font-semibold">Control de diálogo y puntos de sincronización</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-navy-900/5 text-navy-900 font-mono text-xs font-semibold">PDU: Datos</span>
+                            <span class="px-3 py-1 rounded-lg bg-clinical-50 text-clinical-700 text-xs font-medium">NetBIOS, RPC, PPTP, Sockets API</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Establece, administra y finaliza las sesiones de comunicación entre dos hosts. Controla el modo de diálogo (<em>simplex</em>, <em>half-duplex</em> o <em>full-duplex</em>) e inserta <strong>puntos de verificación (checkpoints)</strong> para reanudar transferencias masivas sin reiniciar desde cero ante una caída temporal.
+                    </p>
+                </article>
+
+                <!-- CAPA 4 -->
+                <article class="bg-white rounded-2xl p-6 border-2 border-clinical-500/60 shadow-sm transition-all">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-clinical-600 text-white font-display font-bold flex items-center justify-center shrink-0">4</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-navy-900">Capa de Transporte (Transport Layer)</h3>
+                                <span class="text-xs text-clinical-600 font-semibold">Comunicación extremo a extremo (End-to-End) y puertos</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-clinical-100 text-clinical-900 font-mono text-xs font-bold">PDU: Segmento (TCP) / Datagrama (UDP)</span>
+                            <span class="px-3 py-1 rounded-lg bg-clinical-50 text-clinical-700 text-xs font-medium">TCP, UDP, SCTP, QUIC</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Segmenta los datos provenientes de capas superiores y los reensambla en el destino. Identifica cada aplicación mediante <strong>puertos lógicos (0–65535)</strong> (multiplexación), garantiza la entrega ordenada sin errores (TCP) o prioriza baja latencia sin conexión (UDP), y regula el flujo de transmisión.
+                    </p>
+                </article>
+
+                <!-- CAPA 3 -->
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-clinical-400 shadow-xs transition-all">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-clinical-500 text-white font-display font-bold flex items-center justify-center shrink-0">3</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-navy-900">Capa de Red (Network Layer)</h3>
+                                <span class="text-xs text-clinical-600 font-semibold">Direccionamiento lógico y enrutamiento entre redes</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-navy-900/5 text-navy-900 font-mono text-xs font-semibold">PDU: Paquete</span>
+                            <span class="px-3 py-1 rounded-lg bg-clinical-50 text-clinical-700 text-xs font-medium">IPv4, IPv6, ICMP, OSPF, BGP, IPSec</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Permite que los paquetes viajen a través de múltiples redes interconectadas (<em>internetworking</em>). Asigna direcciones lógicas jerárquicas (<strong>IP</strong>) y determina la mejor ruta mediante algoritmos y protocolos de enrutamiento dinámico. Aquí operan los <strong>Routers</strong> y switches multicapa (L3).
+                    </p>
+                </article>
+
+                <!-- CAPA 2 -->
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-clinical-400 shadow-xs transition-all">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-slate-700 text-white font-display font-bold flex items-center justify-center shrink-0">2</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-navy-900">Capa de Enlace de Datos (Data Link Layer)</h3>
+                                <span class="text-xs text-clinical-600 font-semibold">Direccionamiento físico (MAC), control de acceso al medio y CRC</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-navy-900/5 text-navy-900 font-mono text-xs font-semibold">PDU: Trama (Frame)</span>
+                            <span class="px-3 py-1 rounded-lg bg-clinical-50 text-clinical-700 text-xs font-medium">Ethernet (802.3), Wi-Fi (802.11), ARP, VLAN (802.1Q)</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Se subdivide en dos subcapas: <strong>LLC</strong> (Control de Enlace Lógico) y <strong>MAC</strong> (Control de Acceso al Medio). Proporciona transferencia salto a salto dentro de una misma LAN mediante direcciones físicas quemadas de 48 bits (<strong>MAC</strong>), detecta colisiones y verifica la integridad de la trama con secuencias <strong>FCS/CRC</strong>. Operan los <strong>Switches L2</strong> y NICs.
+                    </p>
+                </article>
+
+                <!-- CAPA 1 -->
+                <article class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-clinical-400 shadow-xs transition-all">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-3">
+                        <div class="flex items-center gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-slate-900 text-white font-display font-bold flex items-center justify-center shrink-0">1</span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-navy-900">Capa Física (Physical Layer)</h3>
+                                <span class="text-xs text-clinical-600 font-semibold">Transmisión binaria por señales eléctricas, ópticas o de radio</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-navy-900/5 text-navy-900 font-mono text-xs font-semibold">PDU: Bits (0 y 1)</span>
+                            <span class="px-3 py-1 rounded-lg bg-clinical-50 text-clinical-700 text-xs font-medium">UTP Cat6A, Fibra Óptica, RF, RJ45, SFP+</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Define las especificaciones eléctricas, mecánicas y funcionales para activar y mantener el enlace físico: niveles de voltaje, frecuencias de modulación, codificación de línea (como Manchester o PAM4), tasas de bits (bps) y topologías físicas. Operan cables, conectores, repetidores y transceptores.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: ENCAPSULAMIENTO DE DATOS -->
+        <section id="encapsulamiento" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-clinical-600 block mb-2">02. Anatomía del Flujo de Red</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy-900 mb-4">Proceso de Encapsulamiento y Desencapsulamiento</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Cuando un host transmite información, los datos descienden por la pila protocolar. Cada capa envuelve la PDU recibida agregando su propia <strong>cabecera (Header)</strong> con información de control —y en la Capa 2, también una cola (<strong>Trailer FCS</strong>)— antes de convertirse en impulsos físicos.
+                    </p>
+                </div>
+
+                <!-- Diagrama Visual de Encapsulamiento -->
+                <div class="bg-navy-900 rounded-2xl p-6 sm:p-8 text-slate-200 shadow-lg overflow-x-auto">
+                    <div class="min-w-[680px] space-y-4 font-mono text-xs sm:text-sm">
+                        
+                        <div class="flex items-center justify-between text-slate-400 text-xs pb-2 border-b border-slate-800">
+                            <span>CAPA DE ORIGEN</span>
+                            <span>ESTRUCTURA DE LA UNIDAD DE DATOS (PDU)</span>
+                        </div>
+
+                        <!-- Aplicación -->
+                        <div class="grid grid-cols-12 items-center gap-4">
+                            <span class="col-span-3 text-clinical-300 font-semibold">Capas 7–5 (App)</span>
+                            <div class="col-span-9 flex">
+                                <div class="w-full py-2.5 px-4 rounded-lg bg-slate-800 border border-slate-700 text-center text-white">
+                                    Payload / Datos de Usuario (ej. petición HTTP GET)
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Transporte -->
+                        <div class="grid grid-cols-12 items-center gap-4">
+                            <span class="col-span-3 text-clinical-300 font-semibold">Capa 4 (Segmento)</span>
+                            <div class="col-span-9 flex gap-1">
+                                <div class="w-1/4 py-2.5 px-2 rounded-l-lg bg-clinical-600 text-white text-center font-bold">
+                                    Cabecera TCP<br><span class="text-[10px] font-normal">Puertos Src/Dst, Seq</span>
+                                </div>
+                                <div class="w-3/4 py-2.5 px-4 rounded-r-lg bg-slate-800 border border-slate-700 text-center">
+                                    Datos de Aplicación
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Red -->
+                        <div class="grid grid-cols-12 items-center gap-4">
+                            <span class="col-span-3 text-clinical-300 font-semibold">Capa 3 (Paquete)</span>
+                            <div class="col-span-9 flex gap-1">
+                                <div class="w-1/5 py-2.5 px-2 rounded-l-lg bg-blue-600 text-white text-center font-bold">
+                                    Cabecera IP<br><span class="text-[10px] font-normal">IP Origen/Destino</span>
+                                </div>
+                                <div class="w-1/5 py-2.5 px-2 bg-clinical-600 text-white text-center">
+                                    Cab. TCP
+                                </div>
+                                <div class="w-3/5 py-2.5 px-4 rounded-r-lg bg-slate-800 border border-slate-700 text-center">
+                                    Datos de Aplicación
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Enlace -->
+                        <div class="grid grid-cols-12 items-center gap-4">
+                            <span class="col-span-3 text-clinical-300 font-semibold">Capa 2 (Trama)</span>
+                            <div class="col-span-9 flex gap-1">
+                                <div class="w-1/6 py-2.5 px-2 rounded-l-lg bg-emerald-600 text-white text-center font-bold">
+                                    Cab. MAC<br><span class="text-[10px] font-normal">MAC Src/Dst</span>
+                                </div>
+                                <div class="w-1/6 py-2.5 px-2 bg-blue-600 text-white text-center">
+                                    Cab. IP
+                                </div>
+                                <div class="w-1/6 py-2.5 px-2 bg-clinical-600 text-white text-center">
+                                    Cab. TCP
+                                </div>
+                                <div class="w-2/6 py-2.5 px-2 bg-slate-800 border border-slate-700 text-center">
+                                    Datos
+                                </div>
+                                <div class="w-1/6 py-2.5 px-2 rounded-r-lg bg-amber-600 text-white text-center font-bold">
+                                    Trailer FCS<br><span class="text-[10px] font-normal">CRC-32</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Física -->
+                        <div class="grid grid-cols-12 items-center gap-4">
+                            <span class="col-span-3 text-clinical-300 font-semibold">Capa 1 (Física)</span>
+                            <div class="col-span-9">
+                                <div class="w-full py-2.5 px-4 rounded-lg bg-navy-950 border border-clinical-500/40 text-center text-clinical-300 tracking-widest">
+                                    10110010 01001101 11100101 00011011 10101010 ... (Señal Eléctrica / Luz / RF)
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: COMPARATIVA OSI VS TCP/IP -->
+        <section id="osi-vs-tcpip" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-200/70">
+            <div class="max-w-3xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-clinical-600 block mb-2">03. Del Modelo Teórico a Internet</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy-900 mb-4">Modelo OSI vs. Arquitectura TCP/IP</h2>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Mientras el modelo OSI nació como una guía conceptual exhaustiva de 7 capas, la pila <strong>TCP/IP</strong> (desarrollada originalmente por DARPA) se consolidó como el estándar de facto de Internet al compactar las funcionalidades en una estructura práctica de <strong>4 capas</strong> (o 5 en su versión híbrida moderna).
+                </p>
+            </div>
+
+            <!-- Tabla Comparativa -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-navy-900 text-white text-xs uppercase tracking-wider">
+                                <th class="py-4 px-6 font-display">Capa Modelo OSI (7)</th>
+                                <th class="py-4 px-6 font-display">Capa TCP/IP Clásico (4)</th>
+                                <th class="py-4 px-6 font-display">Protocolos Clave</th>
+                                <th class="py-4 px-6 font-display">Función Principal</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm">
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="py-3.5 px-6 font-medium text-navy-900">7. Aplicación<br>6. Presentación<br>5. Sesión</td>
+                                <td class="py-3.5 px-6 font-bold text-clinical-700 bg-clinical-50/40">4. Aplicación</td>
+                                <td class="py-3.5 px-6 font-mono text-xs text-slate-700">HTTP/S, DNS, DHCP, SSH, BGP, FTP, SMTP</td>
+                                <td class="py-3.5 px-6 text-slate-600">Servicios de red al usuario, formato de datos, cifrado TLS y control de sesiones.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="py-3.5 px-6 font-medium text-navy-900">4. Transporte</td>
+                                <td class="py-3.5 px-6 font-bold text-clinical-700 bg-clinical-50/40">3. Transporte (Host-to-Host)</td>
+                                <td class="py-3.5 px-6 font-mono text-xs text-slate-700">TCP, UDP, SCTP</td>
+                                <td class="py-3.5 px-6 text-slate-600">Segmentación, puertos, fiabilidad, control de flujo y congestión.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="py-3.5 px-6 font-medium text-navy-900">3. Red</td>
+                                <td class="py-3.5 px-6 font-bold text-clinical-700 bg-clinical-50/40">2. Internet</td>
+                                <td class="py-3.5 px-6 font-mono text-xs text-slate-700">IPv4, IPv6, ICMP, IGMP, IPSec</td>
+                                <td class="py-3.5 px-6 text-slate-600">Direccionamiento lógico global y enrutamiento de paquetes entre redes autónomas.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50/80">
+                                <td class="py-3.5 px-6 font-medium text-navy-900">2. Enlace de Datos<br>1. Física</td>
+                                <td class="py-3.5 px-6 font-bold text-clinical-700 bg-clinical-50/40">1. Acceso a la Red</td>
+                                <td class="py-3.5 px-6 font-mono text-xs text-slate-700">Ethernet, Wi-Fi, ARP, PPP, MPLS</td>
+                                <td class="py-3.5 px-6 text-slate-600">Entramado físico, direcciones MAC y transmisión de señales en el medio local.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: EL PROTOCOLO TCP A FONDO -->
+        <section id="protocolo-tcp" class="py-16 sm:py-20 bg-white border-b border-slate-200/70">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-clinical-600 block mb-2">04. Ingeniería de Transporte Confiable (RFC 9293)</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy-900 mb-4">TCP: Transmission Control Protocol a Fondo</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Dado que la capa de red (IP) ofrece un servicio de <em>"mejor esfuerzo"</em> (no garantiza entrega, orden ni ausencia de duplicados), <strong>TCP</strong> construye sobre IP un canal bidireccional, orientado a la conexión y libre de errores mediante flujos de bytes numerados.
+                    </p>
+                </div>
+
+                <!-- Subsección A: Cabecera TCP (20 Bytes) -->
+                <div class="mb-14">
+                    <h3 class="font-display font-bold text-xl text-navy-900 mb-4 flex items-center gap-2">
+                        <i data-lucide="file-code-2" class="w-5 h-5 text-clinical-600"></i>
+                        <span>Anatomía de la Cabecera TCP (20 Bytes mínimos / 32 bits por fila)</span>
+                    </h3>
+                    <div class="bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200 overflow-x-auto">
+                        <div class="min-w-[650px] grid grid-cols-32 gap-1 font-mono text-xs text-center">
+                            <!-- Escala de Bits -->
+                            <div class="col-span-32 grid grid-cols-4 text-[11px] text-slate-400 pb-1">
+                                <span class="text-left">Bit 0</span>
+                                <span>Bit 8</span>
+                                <span>Bit 16</span>
+                                <span class="text-right">Bit 31</span>
+                            </div>
+
+                            <!-- Fila 1 -->
+                            <div class="col-span-32 grid grid-cols-2 gap-1">
+                                <div class="bg-navy-900 text-white py-3 px-2 rounded-tl-lg font-semibold">Puerto Origen (16 bits)</div>
+                                <div class="bg-navy-900 text-white py-3 px-2 rounded-tr-lg font-semibold">Puerto Destino (16 bits)</div>
+                            </div>
+
+                            <!-- Fila 2 -->
+                            <div class="col-span-32 bg-clinical-600 text-white py-3 px-2 font-semibold">
+                                Número de Secuencia — Sequence Number (32 bits)
+                            </div>
+
+                            <!-- Fila 3 -->
+                            <div class="col-span-32 bg-clinical-700 text-white py-3 px-2 font-semibold">
+                                Número de Acuse de Recibo — Acknowledgment Number (32 bits)
+                            </div>
+
+                            <!-- Fila 4 -->
+                            <div class="col-span-32 grid grid-cols-12 gap-1">
+                                <div class="col-span-2 bg-slate-200 text-navy-900 py-3 px-1 font-semibold">Data Offset<br>(4 bits)</div>
+                                <div class="col-span-2 bg-slate-300 text-slate-700 py-3 px-1">Reservado<br>(4 bits)</div>
+                                <div class="col-span-4 bg-amber-100 border border-amber-300 text-amber-950 py-3 px-1 font-bold">
+                                    Flags de Control (8 bits)<br>
+                                    <span class="text-[10px]">CWR ECE URG ACK PSH RST SYN FIN</span>
+                                </div>
+                                <div class="col-span-4 bg-navy-800 text-white py-3 px-1 font-semibold">Tamaño de Ventana — Window Size (16 bits)</div>
+                            </div>
+
+                            <!-- Fila 5 -->
+                            <div class="col-span-32 grid grid-cols-2 gap-1">
+                                <div class="bg-slate-200 text-navy-900 py-3 px-2 font-semibold">Checksum TCP (16 bits)</div>
+                                <div class="bg-slate-200 text-navy-900 py-3 px-2 font-semibold">Puntero Urgente (16 bits)</div>
+                            </div>
+
+                            <!-- Fila 6 -->
+                            <div class="col-span-32 bg-slate-100 border border-dashed border-slate-300 text-slate-600 py-2.5 px-2 rounded-b-lg">
+                                Opciones TCP (0 a 40 bytes: MSS, Window Scale, SACK, Timestamps) + Padding
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subsección B: Three-Way Handshake & Mecanismos -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+                    
+                    <!-- Three-Way Handshake -->
+                    <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200">
+                        <h3 class="font-display font-bold text-lg text-navy-900 mb-3 flex items-center gap-2">
+                            <i data-lucide="handshake" class="w-5 h-5 text-clinical-600"></i>
+                            <span>Establecimiento: Three-Way Handshake</span>
+                        </h3>
+                        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+                            Antes de intercambiar datos de aplicación, cliente y servidor sincronizan sus números de secuencia iniciales (ISN) en tres pasos:
+                        </p>
+                        <ol class="space-y-4 text-sm">
+                            <li class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-navy-900">1. Cliente → Servidor</span>
+                                    <span class="px-2 py-0.5 rounded bg-clinical-100 text-clinical-800 font-mono text-xs font-bold">[SYN] Seq = x</span>
+                                </div>
+                                <p class="text-xs text-slate-600">El cliente solicita abrir conexión, envía su ISN (<code class="font-mono">x</code>) y anuncia su MSS (Maximum Segment Size).</p>
+                            </li>
+                            <li class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-navy-900">2. Servidor → Cliente</span>
+                                    <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-mono text-xs font-bold">[SYN, ACK] Seq = y, Ack = x+1</span>
+                                </div>
+                                <p class="text-xs text-slate-600">El servidor acepta, confirma la recepción de <code class="font-mono">x</code> esperando <code class="font-mono">x+1</code> y envía su propio ISN (<code class="font-mono">y</code>).</p>
+                            </li>
+                            <li class="bg-white p-3.5 rounded-xl border border-slate-200/80">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="font-bold text-navy-900">3. Cliente → Servidor</span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-mono text-xs font-bold">[ACK] Seq = x+1, Ack = y+1</span>
+                                </div>
+                                <p class="text-xs text-slate-600">El cliente confirma el ISN del servidor. Ambos pasan al estado <code class="font-mono font-semibold">ESTABLISHED</code>.</p>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Mecanismos de Fiabilidad -->
+                    <div class="bg-slate-50 rounded-2xl p-6 sm:p-7 border border-slate-200 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-navy-900 mb-3 flex items-center gap-2">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-clinical-600"></i>
+                                <span>Pilares de Fiabilidad y Rendimiento</span>
+                            </h3>
+                            <div class="space-y-4 text-sm text-slate-600">
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-sm">Control de Flujo (Sliding Window)</h4>
+                                    <p class="text-xs leading-relaxed mt-1">
+                                        El receptor anuncia en el campo <em>Window Size</em> cuántos bytes libres tiene en su búfer de recepción, evitando que un emisor rápido sature la memoria de un receptor lento.
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-sm">Control de Congestión (Slow Start, AIMD, CUBIC/BBR)</h4>
+                                    <p class="text-xs leading-relaxed mt-1">
+                                        Regula la ventana de congestión (<code class="font-mono">cwnd</code>) según la capacidad de la red intermedia. Inicia exponencialmente (<em>Slow Start</em>), crece linealmente (<em>Congestion Avoidance</em>) y reduce la tasa si detecta pérdida de paquetes por <em>timeout</em> o 3 ACKs duplicados (<em>Fast Retransmit</em>).
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-navy-900 text-sm">Cierre Ordenado (Four-Way Termination)</h4>
+                                    <p class="text-xs leading-relaxed mt-1">
+                                        Al ser full-duplex, cada dirección se cierra de forma independiente mediante el intercambio de segmentos <code class="font-mono">FIN</code> y <code class="font-mono">ACK</code>, pasando por el estado <code class="font-mono">TIME_WAIT</code> para drenar paquetes rezagados en la red.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Subsección C: TCP vs UDP -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-navy-900 text-white rounded-2xl p-6 border border-navy-800">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-display font-bold text-lg">TCP (Orientado a Conexión)</span>
+                            <span class="px-2.5 py-1 rounded bg-clinical-600 text-xs font-mono">Cabecera: 20–60 B</span>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                            <li>• Garantiza entrega íntegra, ordenada y sin duplicados.</li>
+                            <li>• Mayor latencia inicial por el handshake y retransmisiones.</li>
+                            <li>• <strong>Ideal para:</strong> Web (HTTP/HTTPS), SSH, bases de datos (MySQL/PostgreSQL), transferencia de archivos, correo electrónico.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-slate-100 text-slate-800 rounded-2xl p-6 border border-slate-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-display font-bold text-lg text-navy-900">UDP (Sin Conexión)</span>
+                            <span class="px-2.5 py-1 rounded bg-slate-200 text-navy-900 text-xs font-mono font-semibold">Cabecera: 8 B fijos</span>
+                        </div>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600">
+                            <li>• Envío inmediato de datagramas sin handshake ni ACKs.</li>
+                            <li>• Mínima sobrecarga y latencia ultra baja; no retransmite pérdidas.</li>
+                            <li>• <strong>Ideal para:</strong> DNS, DHCP, VoIP, videollamadas en tiempo real, videojuegos multijugador, streaming y HTTP/3 (QUIC).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: LABORATORIO DE DIAGNÓSTICO PRÁCTICO -->
+        <section id="laboratorio" class="py-16 sm:py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-clinical-600 block mb-2">05. Del Concepto a la Terminal</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy-900 mb-3">Inspección Práctica por Capas</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Comandos esenciales en entornos Linux para auditar cada capa del modelo en tiempo real:
+                </p>
+            </div>
+
+            <div class="bg-navy-950 rounded-2xl p-6 text-slate-200 font-mono text-xs sm:text-sm space-y-5 shadow-lg border border-navy-800">
+                <div>
+                    <span class="text-slate-400 block mb-1"># Capa 1 y 2: Verificar estado físico de interfaz, velocidad duplex y tabla ARP (MAC ↔ IP)</span>
+                    <code class="text-clinical-300">ip -s link show eth0 && ip neigh show</code>
+                </div>
+                <div>
+                    <span class="text-slate-400 block mb-1"># Capa 3: Inspeccionar tabla de enrutamiento y trazar saltos IP hacia un destino</span>
+                    <code class="text-clinical-300">ip route show && traceroute -n 1.1.1.1</code>
+                </div>
+                <div>
+                    <span class="text-slate-400 block mb-1"># Capa 4: Auditar sockets TCP activos, estados (LISTEN, ESTABLISHED, TIME_WAIT) y ventanas</span>
+                    <code class="text-clinical-300">ss -tanpi</code>
+                </div>
+                <div>
+                    <span class="text-slate-400 block mb-1"># Captura de paquetes en vivo: Observar flags TCP [S], [S.], [.] y cabeceras en puerto 443</span>
+                    <code class="text-clinical-300">sudo tcpdump -i any -nn 'tcp port 443' -c 15</code>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="bg-navy-900 text-slate-300 border-t border-navy-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+                <div class="md:col-span-6">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-9 h-9 rounded-xl bg-clinical-600 flex items-center justify-center text-white">
+                            <i data-lucide="network" class="w-5 h-5"></i>
+                        </div>
+                        <span class="font-display font-bold text-xl text-white tracking-tight">Blog de Redes</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-md">
+                        Documentación técnica sobre arquitectura de redes, protocolos de transporte e infraestructura de telecomunicaciones.
+                    </p>
+                </div>
+
+                <div class="md:col-span-6 md:text-right flex flex-col md:items-end justify-center space-y-2 text-sm">
+                    <span class="text-white font-semibold">Joaquín Samuel Aquino Domínguez</span>
+                    <div class="flex flex-wrap gap-4 text-xs text-slate-400">
+                        <a href="index.html" class="hover:text-clinical-300 transition-colors">Portafolio SE-TEA</a>
+                        <a href="https://samuelaquino.baby" target="_blank" rel="noopener noreferrer" class="hover:text-clinical-300 transition-colors">samuelaquino.baby</a>
+                        <a href="https://github.com/Samesxm" target="_blank" rel="noopener noreferrer" class="hover:text-clinical-300 transition-colors">GitHub (@Samesxm)</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>© 2026 Joaquín Samuel Aquino Domínguez. Todos los derechos reservados.</p>
+                <p>Acapulco de Juárez, Guerrero, México.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Inicialización de iconos Lucide -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
