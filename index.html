@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SE-TEA | Sistema Experto para la Detección de Trastornos Emocionales en Adolescentes</title>
+    <title>Joaquín Samuel Aquino Domínguez | Desarrollo, IA y Redes</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -20,24 +20,21 @@
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        clinical: {
-                            50: '#f0f7f7',
-                            100: '#d9ecec',
-                            200: '#b6dada',
-                            300: '#85c0c0',
-                            400: '#4ea0a2',
-                            500: '#338487',
-                            600: '#2b6b70',
-                            700: '#27575c',
-                            800: '#25484c',
-                            900: '#223d41',
+                        surface: '#fafaf9',
+                        ink: {
+                            950: '#0c111d',
+                            800: '#1e293b',
+                            600: '#475569',
+                            500: '#64748b',
                         },
-                        navy: {
-                            800: '#162a45',
-                            900: '#0f1d30',
-                            950: '#09121e',
+                        accent: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            600: '#0d9488',
+                            700: '#0f766e',
                         }
                     }
                 }
@@ -45,245 +42,183 @@
         }
     </script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-clinical-200 selection:text-navy-900 flex flex-col min-h-screen">
+<body class="bg-surface text-ink-800 font-sans antialiased selection:bg-accent-100 selection:text-ink-950 flex flex-col min-h-screen">
 
-    <!-- Barra de Navegación Superior -->
-    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
-            <!-- Identidad del Proyecto -->
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 to-clinical-600 flex items-center justify-center text-white shadow-sm">
-                    <i data-lucide="brain-circuit" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <span class="font-display font-bold text-lg sm:text-xl text-navy-900 tracking-tight block leading-none">SE-TEA</span>
-                    <span class="text-[11px] sm:text-xs font-medium text-slate-500 tracking-wide">Sistema Experto Clínico</span>
-                </div>
-            </div>
+    <!-- Barra de Navegación Minimalista -->
+    <header class="sticky top-0 z-40 bg-surface/85 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="font-display font-extrabold text-lg tracking-tight text-ink-950 flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-accent-600"></span>
+                <span>samuelaquino.baby</span>
+            </a>
 
-            <!-- Navegación y Acceso Directo -->
-            <div class="flex items-center gap-4 sm:gap-6">
-                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-                    <a href="#acerca" class="hover:text-clinical-600 transition-colors">¿Cómo funciona?</a>
-                    <a href="#arquitectura" class="hover:text-clinical-600 transition-colors">Arquitectura & Escalas</a>
-                    <a href="#autores" class="hover:text-clinical-600 transition-colors">Autor</a>
-                </nav>
-                <a href="https://se-tea-gqymttrmbjebq5hrb5g7ul.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 shadow-xs transition-all">
-                    <span>Abrir App</span>
-                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-clinical-300"></i>
-                </a>
-            </div>
+            <nav class="hidden sm:flex items-center gap-7 text-sm font-medium text-ink-600">
+                <a href="#proyectos" class="hover:text-ink-950 transition-colors">Proyectos</a>
+                <a href="#stack" class="hover:text-ink-950 transition-colors">Stack</a>
+                <a href="#contacto" class="hover:text-ink-950 transition-colors">Contacto</a>
+            </nav>
+
+            <a href="https://github.com/Samesxm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-ink-950 hover:text-accent-700 transition-colors">
+                <i data-lucide="github" class="w-4 h-4"></i>
+                <span>@Samesxm</span>
+            </a>
         </div>
     </header>
 
-    <!-- Contenido Principal -->
     <main class="flex-grow">
-        
-        <!-- HERO SECTION -->
-        <section id="acerca" class="relative overflow-hidden pt-12 pb-20 sm:pt-20 sm:pb-28 bg-gradient-to-b from-white via-clinical-50/40 to-slate-50 border-b border-slate-200/60">
-            <!-- Decoración de fondo sutil -->
-            <div class="absolute inset-0 pointer-events-none overflow-hidden">
-                <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-clinical-100/50 blur-3xl"></div>
-                <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-blue-100/40 blur-3xl"></div>
-            </div>
 
-            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <!-- Badge de Categoría -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-clinical-100/80 border border-clinical-200 text-clinical-800 text-xs sm:text-sm font-semibold mb-6 shadow-xs">
-                    <i data-lucide="activity" class="w-4 h-4 text-clinical-600"></i>
-                    <span>Inteligencia Artificial · Tamizaje Psicoemocional</span>
-                </div>
-
-                <!-- Título Principal -->
-                <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] text-navy-900 tracking-tight leading-[1.15] mb-6">
-                    SE-TEA: Sistema Experto para la <span class="text-transparent bg-clip-text bg-gradient-to-r from-clinical-600 to-navy-800">Detección de Trastornos Emocionales</span> en Adolescentes
-                </h1>
-
-                <!-- Descripción Concisa y Clara del Funcionamiento -->
-                <p class="max-w-3xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed mb-10">
-                    Herramienta de apoyo al tamizaje psicoemocional impulsada por un <strong>motor de inferencia con encadenamiento hacia adelante</strong> y reglas deterministas <code class="px-1.5 py-0.5 rounded bg-slate-200/70 text-navy-900 font-mono text-xs sm:text-sm">IF-THEN</code>. Integra instrumentos clínicos validados (<strong>BDI-II</strong> para depresión, <strong>BAI</strong> para ansiedad y <strong>PSS-14</strong> para estrés percibido) sobre una arquitectura desarrollada en <strong>Python, Streamlit y MySQL</strong>.
+        <!-- HERO EDITORIAL DE PORTAFOLIO -->
+        <section class="pt-16 pb-16 sm:pt-24 sm:pb-24 max-w-5xl mx-auto px-5 sm:px-8 border-b border-stone-200/80">
+            <div class="max-w-3xl">
+                <p class="font-mono text-xs uppercase tracking-widest text-accent-700 font-medium mb-4">
+                    Ingeniería en Sistemas · IA · Redes & Datos
                 </p>
 
-                <!-- BOTONES DE LLAMADA A LA ACCIÓN (CTA) -->
-                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-                    <a href="https://se-tea-gqymttrmbjebq5hrb5g7ul.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl shadow-lg shadow-navy-900/15 bg-navy-900 hover:bg-navy-800 text-white font-semibold text-base transition-all group border border-navy-800">
-                        <i data-lucide="cpu" class="w-5 h-5 text-clinical-300 group-hover:scale-110 transition-transform"></i>
-                        <span>Ir al Sistema Experto</span>
-                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] text-ink-950 tracking-tight leading-[1.12] mb-6">
+                    Joaquín Samuel Aquino Domínguez
+                </h1>
+
+                <p class="text-lg sm:text-xl text-ink-600 leading-relaxed mb-9 font-normal">
+                    Construyo sistemas expertos con <span class="text-ink-950 font-medium">Python</span>, análisis de datos, infraestructura de red en Linux y aplicaciones web prácticas. Aquí reúno mis proyectos principales, notas técnicas de redes y accesos directos.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3.5">
+                    <a href="https://se-tea-gqymttrmbjebq5hrb5g7ul.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-ink-950 hover:bg-ink-800 text-white text-sm font-semibold shadow-sm transition-all">
+                        <span>Abrir SE-TEA</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-accent-100"></i>
                     </a>
 
-                    <a href="blog_redes.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white hover:bg-clinical-50/70 text-navy-900 font-semibold text-base transition-all group border border-slate-300 hover:border-clinical-400 shadow-xs">
-                        <i data-lucide="network" class="w-5 h-5 text-clinical-600 group-hover:scale-110 transition-transform"></i>
-                        <span>Blog de Redes</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-clinical-600 transition-colors"></i>
+                    <a href="blog-redes.html" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-white hover:bg-stone-100 text-ink-950 text-sm font-semibold border border-stone-300 transition-all">
+                        <i data-lucide="network" class="w-4 h-4 text-accent-700"></i>
+                        <span>Blog de Redes (OSI → TCP)</span>
                     </a>
 
-                    <a href="https://samuelaquino.baby" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white hover:bg-clinical-50/70 text-navy-900 font-semibold text-base transition-all group border border-slate-300 hover:border-clinical-400 shadow-xs">
-                        <i data-lucide="globe" class="w-5 h-5 text-clinical-600 group-hover:scale-110 transition-transform"></i>
+                    <a href="https://samuelaquino.baby" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-xl bg-accent-50 hover:bg-accent-100 text-accent-700 text-sm font-semibold border border-accent-600/20 transition-all">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
                         <span>samuelaquino.baby</span>
-                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-clinical-600 transition-colors"></i>
                     </a>
-                </div>
-
-                <!-- Indicador de estado en línea -->
-                <div class="mt-6 flex items-center justify-center text-xs text-slate-500">
-                    <span class="inline-flex items-center gap-2 bg-white/80 px-3 py-1.5 rounded-full border border-slate-200/80 shadow-2xs">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                        <span>Aplicación desplegada en Streamlit Cloud</span>
-                    </span>
                 </div>
             </div>
         </section>
 
-        <!-- SECCIÓN DE ARQUITECTURA E INSTRUMENTOS CLÍNICOS -->
-        <section id="arquitectura" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <span class="text-xs font-bold uppercase tracking-widest text-clinical-600 block mb-2">Fundamento Técnico y Clínico</span>
-                <h2 class="font-display font-bold text-2xl sm:text-3xl text-navy-900 mb-3">Arquitectura del Sistema e Instrumentos</h2>
-                <p class="text-slate-600 text-sm sm:text-base">
-                    Combinación de ingeniería del conocimiento basada en reglas explícitas con escalas psicométricas estandarizadas para evaluación preventiva.
-                </p>
-            </div>
-
-            <!-- Grid de 3 Tarjetas Principales -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-                
-                <!-- Tarjeta 1: Motor de Inferencia -->
-                <article class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-clinical-300 transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-xl bg-navy-900/5 text-navy-900 flex items-center justify-center mb-5 border border-navy-900/10">
-                        <i data-lucide="git-branch" class="w-6 h-6 text-clinical-600"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2.5">Motor de Inferencia IF-THEN</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">
-                        Implementa razonamiento mediante <strong>encadenamiento hacia adelante (Forward Chaining)</strong>. Evalúa los puntajes brutos y criterios sintomáticos para disparar reglas deterministas que clasifican niveles de severidad y detectan comorbilidades emocionales con total trazabilidad.
-                    </p>
-                    <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Base de Conocimiento</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-clinical-50 text-clinical-700 text-xs font-medium">Lógica Determinista</span>
-                    </div>
-                </article>
-
-                <!-- Tarjeta 2: Escalas Clínicas Validadas -->
-                <article class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-clinical-300 transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-xl bg-clinical-500/10 text-clinical-600 flex items-center justify-center mb-5 border border-clinical-500/20">
-                        <i data-lucide="clipboard-check" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2.5">Escalas Clínicas Validadas</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-4 flex-grow">
-                        El módulo de adquisición de hechos estructura tres instrumentos psicométricos reconocidos internacionalmente en población adolescente:
-                    </p>
-                    <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-5">
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check" class="w-4 h-4 text-clinical-600 shrink-0 mt-0.5"></i>
-                            <span><strong>BDI-II:</strong> Inventario de Depresión de Beck-II (21 ítems).</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check" class="w-4 h-4 text-clinical-600 shrink-0 mt-0.5"></i>
-                            <span><strong>BAI:</strong> Inventario de Ansiedad de Beck (21 ítems).</span>
-                        </li>
-                        <li class="flex items-start gap-2">
-                            <i data-lucide="check" class="w-4 h-4 text-clinical-600 shrink-0 mt-0.5"></i>
-                            <span><strong>PSS-14:</strong> Escala de Estrés Percibido (14 ítems).</span>
-                        </li>
-                    </ul>
-                    <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-clinical-50 text-clinical-700 text-xs font-medium">Tamizaje Integral</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Baremos Clínicos</span>
-                    </div>
-                </article>
-
-                <!-- Tarjeta 3: Persistencia y Stack Tecnológico -->
-                <article class="bg-white rounded-2xl p-7 border border-slate-200/90 shadow-xs hover:shadow-md hover:border-clinical-300 transition-all flex flex-col">
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-700 flex items-center justify-center mb-5 border border-blue-500/20">
-                        <i data-lucide="database" class="w-6 h-6 text-navy-800"></i>
-                    </div>
-                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2.5">Persistencia en MySQL + Streamlit</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed mb-5 flex-grow">
-                        Interfaz web ágil e intuitiva construida en <strong>Python y Streamlit</strong> para la aplicación de reactivos y visualización de resultados, respaldada por una base de datos relacional en <strong>MySQL</strong> que garantiza el almacenamiento seguro de evaluaciones, perfiles e historial diagnóstico.
-                    </p>
-                    <div class="pt-4 border-t border-slate-100 flex flex-wrap gap-2">
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Python 3</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Streamlit</span>
-                        <span class="px-2.5 py-1 rounded-lg bg-clinical-50 text-clinical-700 text-xs font-medium">MySQL</span>
-                    </div>
-                </article>
-
-            </div>
-
-            <!-- Nota Ética / Clínica -->
-            <div class="mt-10 bg-clinical-50/80 border border-clinical-200/80 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                <div class="w-10 h-10 rounded-xl bg-white text-clinical-600 flex items-center justify-center shrink-0 shadow-xs border border-clinical-100">
-                    <i data-lucide="shield-alert" class="w-5 h-5"></i>
+        <!-- PROYECTOS Y ESPACIOS DESTACADOS -->
+        <section id="proyectos" class="py-16 sm:py-20 max-w-5xl mx-auto px-5 sm:px-8 border-b border-stone-200/80">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-widest text-ink-500 mb-1.5">Trabajo Seleccionado</p>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink-950">Proyectos y Publicaciones</h2>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    <strong class="text-navy-900">Aviso Clínico:</strong> SE-TEA es una herramienta de apoyo computacional para la detección temprana y orientación preventiva. Los resultados generados por el motor de inferencia no sustituyen una valoración clínica ni un diagnóstico médico o psicológico profesional.
-                </p>
+                <span class="text-xs font-mono text-ink-500">03 recursos activos</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Proyecto 1: SE-TEA -->
+                <article class="group bg-white rounded-2xl p-6 border border-stone-200/90 hover:border-accent-600/50 transition-all flex flex-col justify-between shadow-2xs hover:shadow-md">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-stone-100 text-ink-800">01 / IA & Web</span>
+                            <span class="text-xs font-medium text-accent-700">Streamlit + MySQL</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink-950 mb-2 group-hover:text-accent-700 transition-colors">
+                            SE-TEA
+                        </h3>
+                        <p class="text-sm text-ink-600 leading-relaxed mb-6">
+                            Sistema experto con reglas <code class="font-mono text-xs bg-stone-100 px-1.5 py-0.5 rounded">IF-THEN</code> y encadenamiento hacia adelante para tamizaje psicoemocional en adolescentes mediante escalas BDI-II, BAI y PSS-14.
+                        </p>
+                    </div>
+                    <a href="https://se-tea-gqymttrmbjebq5hrb5g7ul.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full pt-4 border-t border-stone-100 text-sm font-semibold text-ink-950 group-hover:text-accent-700 transition-colors">
+                        <span>Ejecutar aplicación</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </article>
+
+                <!-- Proyecto 2: Blog de Redes -->
+                <article class="group bg-white rounded-2xl p-6 border border-stone-200/90 hover:border-accent-600/50 transition-all flex flex-col justify-between shadow-2xs hover:shadow-md">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-stone-100 text-ink-800">02 / Infraestructura</span>
+                            <span class="text-xs font-medium text-accent-700">Guía Técnica</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink-950 mb-2 group-hover:text-accent-700 transition-colors">
+                            Blog de Redes
+                        </h3>
+                        <p class="text-sm text-ink-600 leading-relaxed mb-6">
+                            Recorrido técnico desde las 7 capas del modelo OSI y el encapsulamiento de tramas hasta la pila TCP/IP, cabecera TCP, <em>Three-Way Handshake</em> y diagnóstico en Linux.
+                        </p>
+                    </div>
+                    <a href="blog-redes.html" class="inline-flex items-center justify-between w-full pt-4 border-t border-stone-100 text-sm font-semibold text-ink-950 group-hover:text-accent-700 transition-colors">
+                        <span>Leer artículo completo</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </article>
+
+                <!-- Proyecto 3: samuelaquino.baby -->
+                <article class="group bg-white rounded-2xl p-6 border border-stone-200/90 hover:border-accent-600/50 transition-all flex flex-col justify-between shadow-2xs hover:shadow-md">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-stone-100 text-ink-800">03 / Sitio Personal</span>
+                            <span class="text-xs font-medium text-accent-700">Dominio Web</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-ink-950 mb-2 group-hover:text-accent-700 transition-colors">
+                            samuelaquino.baby
+                        </h3>
+                        <p class="text-sm text-ink-600 leading-relaxed mb-6">
+                            Espacio web personal con enlaces centrales, experimentos, proyectos y presencia directa en línea.
+                        </p>
+                    </div>
+                    <a href="https://samuelaquino.baby" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-between w-full pt-4 border-t border-stone-100 text-sm font-semibold text-ink-950 group-hover:text-accent-700 transition-colors">
+                        <span>Visitar samuelaquino.baby</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ÁREAS DE TRABAJO Y HERRAMIENTAS -->
+        <section id="stack" class="py-16 sm:py-20 max-w-5xl mx-auto px-5 sm:px-8 border-b border-stone-200/80">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div>
+                    <h3 class="font-display font-bold text-base text-ink-950 mb-3">Software & Ciencia de Datos</h3>
+                    <p class="text-sm text-ink-600 leading-relaxed">
+                        Python, Streamlit, pandas, numpy, scikit-learn, MySQL y generación de reportes en PDF.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-base text-ink-950 mb-3">Redes & Sistemas Linux</h3>
+                    <p class="text-sm text-ink-600 leading-relaxed">
+                        Ubuntu Server, Rocky Linux, Zabbix, Wireshark, DNS, routing, conmutación y análisis de protocolos.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-base text-ink-950 mb-3">Hardware & Microcontroladores</h3>
+                    <p class="text-sm text-ink-600 leading-relaxed">
+                        Prototipado y telemetría con ESP32, MicroPython, sensores, electrónica y recuperación física de datos.
+                    </p>
+                </div>
             </div>
         </section>
 
     </main>
 
-    <!-- PIE DE PÁGINA CON CRÉDITOS DE AUTOR -->
-    <footer id="autores" class="bg-navy-900 text-slate-300 border-t border-navy-800">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
-                
-                <!-- Columna Proyecto -->
-                <div class="md:col-span-5">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-9 h-9 rounded-xl bg-clinical-600 flex items-center justify-center text-white">
-                            <i data-lucide="brain-circuit" class="w-5 h-5"></i>
-                        </div>
-                        <span class="font-display font-bold text-xl text-white tracking-tight">SE-TEA</span>
-                    </div>
-                    <p class="text-sm text-slate-400 leading-relaxed">
-                        Sistema Experto para la Detección de Trastornos Emocionales en Adolescentes.
-                    </p>
-                </div>
-
-                <!-- Columna Autor -->
-                <div class="md:col-span-4">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Desarrollado por</h4>
-                    <ul class="space-y-2.5 text-sm text-white">
-                        <li class="flex items-center gap-2.5">
-                            <span class="w-7 h-7 rounded-full bg-navy-800 border border-slate-700 flex items-center justify-center text-clinical-300 text-xs font-bold">JA</span>
-                            <span>Joaquín Samuel Aquino Domínguez</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Columna Acceso Directo -->
-                <div class="md:col-span-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Acceso Directo</h4>
-                    <div class="flex flex-col space-y-2.5 text-sm">
-                        <a href="https://se-tea-gqymttrmbjebq5hrb5g7ul.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-clinical-300 transition-colors">
-                            <i data-lucide="external-link" class="w-4 h-4"></i>
-                            <span>Ejecutar Sistema Experto</span>
-                        </a>
-                        <a href="#blog-de-redes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-clinical-300 transition-colors">
-                            <i data-lucide="network" class="w-4 h-4"></i>
-                            <span>Blog de Redes</span>
-                        </a>
-                        <a href="https://samuelaquino.baby" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-clinical-300 transition-colors">
-                            <i data-lucide="globe" class="w-4 h-4"></i>
-                            <span>samuelaquino.baby</span>
-                        </a>
-                        <a href="https://github.com/Samesxm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-clinical-300 transition-colors">
-                            <i data-lucide="github" class="w-4 h-4"></i>
-                            <span>GitHub (@Samesxm)</span>
-                        </a>
-                    </div>
-                </div>
+    <!-- FOOTER LIMPIO -->
+    <footer id="contacto" class="py-10 max-w-5xl mx-auto px-5 sm:px-8 w-full">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm text-ink-500">
+            <div>
+                <p class="font-display font-bold text-ink-950">Joaquín Samuel Aquino Domínguez</p>
+                <p class="text-xs mt-0.5">Acapulco, Guerrero · © 2026</p>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>© 2026 SE-TEA · Todos los derechos reservados.</p>
-                <p>Acapulco de Juárez, Guerrero, México.</p>
+            <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm font-medium">
+                <a href="https://se-tea-gqymttrmbjebq5hrb5g7ul.streamlit.app/" target="_blank" rel="noopener noreferrer" class="hover:text-ink-950 transition-colors">SE-TEA</a>
+                <a href="blog-redes.html" class="hover:text-ink-950 transition-colors">Blog de Redes</a>
+                <a href="https://samuelaquino.baby" target="_blank" rel="noopener noreferrer" class="hover:text-ink-950 transition-colors">samuelaquino.baby</a>
+                <a href="https://github.com/Samesxm" target="_blank" rel="noopener noreferrer" class="hover:text-ink-950 transition-colors">GitHub</a>
             </div>
         </div>
     </footer>
 
-    <!-- Inicialización de iconos Lucide -->
     <script>
         lucide.createIcons();
     </script>
