@@ -57,7 +57,7 @@
                 </div>
                 <div>
                     <span class="font-display font-bold text-lg sm:text-xl text-navy-900 tracking-tight block leading-none">SE-TEA</span>
-                    <span class="text-[11px] sm:text-xs font-medium text-slate-500 tracking-wide">TecNM Campus Acapulco</span>
+                    <span class="text-[11px] sm:text-xs font-medium text-slate-500 tracking-wide">Sistema Experto Clínico</span>
                 </div>
             </div>
 
@@ -66,7 +66,7 @@
                 <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
                     <a href="#acerca" class="hover:text-clinical-600 transition-colors">¿Cómo funciona?</a>
                     <a href="#arquitectura" class="hover:text-clinical-600 transition-colors">Arquitectura & Escalas</a>
-                    <a href="#autores" class="hover:text-clinical-600 transition-colors">Créditos</a>
+                    <a href="#autores" class="hover:text-clinical-600 transition-colors">Autor</a>
                 </nav>
                 <a href="https://se-tea-gqymttrmbjebq5hrb5g7ul.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-navy-900 hover:bg-navy-800 shadow-xs transition-all">
                     <span>Abrir App</span>
@@ -88,10 +88,10 @@
             </div>
 
             <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <!-- Badge Institucional -->
+                <!-- Badge de Categoría -->
                 <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-clinical-100/80 border border-clinical-200 text-clinical-800 text-xs sm:text-sm font-semibold mb-6 shadow-xs">
-                    <i data-lucide="graduation-cap" class="w-4 h-4 text-clinical-600"></i>
-                    <span>Proyecto Académico · Instituto Tecnológico de Acapulco</span>
+                    <i data-lucide="activity" class="w-4 h-4 text-clinical-600"></i>
+                    <span>Inteligencia Artificial · Tamizaje Psicoemocional</span>
                 </div>
 
                 <!-- Título Principal -->
@@ -104,12 +104,24 @@
                     Herramienta de apoyo al tamizaje psicoemocional impulsada por un <strong>motor de inferencia con encadenamiento hacia adelante</strong> y reglas deterministas <code class="px-1.5 py-0.5 rounded bg-slate-200/70 text-navy-900 font-mono text-xs sm:text-sm">IF-THEN</code>. Integra instrumentos clínicos validados (<strong>BDI-II</strong> para depresión, <strong>BAI</strong> para ansiedad y <strong>PSS-14</strong> para estrés percibido) sobre una arquitectura desarrollada en <strong>Python, Streamlit y MySQL</strong>.
                 </p>
 
-                <!-- BOTÓN PRINCIPAL DE LLAMADA A LA ACCIÓN (CTA) -->
-                <div class="flex justify-center">
-                    <a href="https://se-tea-gqymttrmbjebq5hrb5g7ul.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl shadow-lg shadow-navy-900/15 bg-navy-900 hover:bg-navy-800 text-white font-semibold text-base sm:text-lg transition-all group border border-navy-800">
+                <!-- BOTONES DE LLAMADA A LA ACCIÓN (CTA) -->
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+                    <a href="https://se-tea-gqymttrmbjebq5hrb5g7ul.streamlit.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl shadow-lg shadow-navy-900/15 bg-navy-900 hover:bg-navy-800 text-white font-semibold text-base transition-all group border border-navy-800">
                         <i data-lucide="cpu" class="w-5 h-5 text-clinical-300 group-hover:scale-110 transition-transform"></i>
                         <span>Ir al Sistema Experto</span>
                         <i data-lucide="arrow-up-right" class="w-5 h-5 text-slate-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </a>
+
+                    <a href="#blog-de-redes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white hover:bg-clinical-50/70 text-navy-900 font-semibold text-base transition-all group border border-slate-300 hover:border-clinical-400 shadow-xs">
+                        <i data-lucide="network" class="w-5 h-5 text-clinical-600 group-hover:scale-110 transition-transform"></i>
+                        <span>Blog de Redes</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-clinical-600 transition-colors"></i>
+                    </a>
+
+                    <a href="https://samuelaquino.baby" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl bg-white hover:bg-clinical-50/70 text-navy-900 font-semibold text-base transition-all group border border-slate-300 hover:border-clinical-400 shadow-xs">
+                        <i data-lucide="globe" class="w-5 h-5 text-clinical-600 group-hover:scale-110 transition-transform"></i>
+                        <span>samuelaquino.baby</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-clinical-600 transition-colors"></i>
                     </a>
                 </div>
 
@@ -204,19 +216,19 @@
                     <i data-lucide="shield-alert" class="w-5 h-5"></i>
                 </div>
                 <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                    <strong class="text-navy-900">Aviso Académico y Clínico:</strong> SE-TEA es una herramienta de apoyo computacional para la detección temprana y orientación preventiva. Los resultados generados por el motor de inferencia no sustituyen una valoración clínica ni un diagnóstico médico o psicológico profesional.
+                    <strong class="text-navy-900">Aviso Clínico:</strong> SE-TEA es una herramienta de apoyo computacional para la detección temprana y orientación preventiva. Los resultados generados por el motor de inferencia no sustituyen una valoración clínica ni un diagnóstico médico o psicológico profesional.
                 </p>
             </div>
         </section>
 
     </main>
 
-    <!-- PIE DE PÁGINA CON CRÉDITOS DE AUTORES E INSTITUCIÓN -->
+    <!-- PIE DE PÁGINA CON CRÉDITOS DE AUTOR -->
     <footer id="autores" class="bg-navy-900 text-slate-300 border-t border-navy-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
                 
-                <!-- Columna Institución -->
+                <!-- Columna Proyecto -->
                 <div class="md:col-span-5">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-9 h-9 rounded-xl bg-clinical-600 flex items-center justify-center text-white">
@@ -224,25 +236,18 @@
                         </div>
                         <span class="font-display font-bold text-xl text-white tracking-tight">SE-TEA</span>
                     </div>
-                    <p class="text-sm text-slate-400 leading-relaxed mb-3">
+                    <p class="text-sm text-slate-400 leading-relaxed">
                         Sistema Experto para la Detección de Trastornos Emocionales en Adolescentes.
-                    </p>
-                    <p class="text-xs text-clinical-300 font-medium">
-                        Tecnológico Nacional de México (TecNM) · Instituto Tecnológico de Acapulco
                     </p>
                 </div>
 
-                <!-- Columna Autores -->
+                <!-- Columna Autor -->
                 <div class="md:col-span-4">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-4">Desarrollado por</h4>
                     <ul class="space-y-2.5 text-sm text-white">
                         <li class="flex items-center gap-2.5">
                             <span class="w-7 h-7 rounded-full bg-navy-800 border border-slate-700 flex items-center justify-center text-clinical-300 text-xs font-bold">JA</span>
                             <span>Joaquín Samuel Aquino Domínguez</span>
-                        </li>
-                        <li class="flex items-center gap-2.5">
-                            <span class="w-7 h-7 rounded-full bg-navy-800 border border-slate-700 flex items-center justify-center text-clinical-300 text-xs font-bold">AC</span>
-                            <span>Cortés Rodríguez Andrea Guadalupe</span>
                         </li>
                     </ul>
                 </div>
@@ -255,12 +260,24 @@
                             <i data-lucide="external-link" class="w-4 h-4"></i>
                             <span>Ejecutar Sistema Experto</span>
                         </a>
+                        <a href="#blog-de-redes" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-clinical-300 transition-colors">
+                            <i data-lucide="network" class="w-4 h-4"></i>
+                            <span>Blog de Redes</span>
+                        </a>
+                        <a href="https://samuelaquino.baby" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-clinical-300 transition-colors">
+                            <i data-lucide="globe" class="w-4 h-4"></i>
+                            <span>samuelaquino.baby</span>
+                        </a>
+                        <a href="https://github.com/Samesxm" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-clinical-300 transition-colors">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                            <span>GitHub (@Samesxm)</span>
+                        </a>
                     </div>
                 </div>
             </div>
 
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-                <p>© 2026 SE-TEA · Proyecto Académico. Todos los derechos reservados.</p>
+                <p>© 2026 SE-TEA · Todos los derechos reservados.</p>
                 <p>Acapulco de Juárez, Guerrero, México.</p>
             </div>
         </div>
